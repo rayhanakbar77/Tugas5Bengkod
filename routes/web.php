@@ -4,8 +4,9 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
 });
+
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
@@ -21,7 +22,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::resource('polis', App\Http\Controllers\PoliController::class);
     Route::resource('dokter', App\Http\Controllers\DokterController::class);
     Route::resource('pasien', App\Http\Controllers\PasienController::class);
-    Route::resource('obat', App\Http\Controllers\JadwalController::class);
 });
 
 //Dokter
