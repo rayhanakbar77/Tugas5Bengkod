@@ -32,7 +32,7 @@
                     </li>
                 @endif
 
-                <!-- ROLE PASIEN -->
+               <!-- ROLE PASIEN -->
                 @if (request()->is('pasien*'))
                     <li class="nav-item">
                         <a href="{{ route('pasien.dashboard') }}" class="nav-link {{ request()->routeIs('pasien.dashboard') ? 'active' : '' }}">
@@ -42,7 +42,18 @@
                             </p>
                         </a>
                     </li>
+
+                    <li class="nav-item">
+                        <a href="{{ route('pasien.daftar.index') }}"
+                            class="nav-link {{ request()->routeIs('pasien.daftar') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-hospital-user"></i>
+                            <p>
+                                Poli
+                            </p>
+                        </a>
+                    </li>
                 @endif
+
 
                 <!-- ROLE DOKTER -->
                 @if (request()->is('dokter*'))
@@ -55,7 +66,18 @@
                         </a>
                     </li>
                 @endif
+                <li class="nav-item">
+                         <a href="{{ route('jadwal-periksa.index') }}"
+                            class="nav-link {{ request()->routeIs('jadwal-periksa.*') ? 'active' : '' }}">
+                           <i class="nav-icon fas fa-calendar-check"></i>
+                            <p>
+                                Jadwal Periksa
+                            </p>
+                        </a>
+                    </li>
 
+
+                <!-- LOGOUT -->
                 <li class="nav-item ">
                     <form method="POST" action="/logout">
                         @csrf

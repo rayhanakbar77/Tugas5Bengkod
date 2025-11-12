@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Poli;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -29,6 +30,10 @@ class AuthController extends Controller
         }
 
         return back()->withErrors(['email' => 'Email atau Password Salah!']);
+    }
+    public function showRegister()
+    {
+        return view('auth.register');
     }
 
     public function register(Request $request)
@@ -60,5 +65,10 @@ class AuthController extends Controller
     {
         Auth::logout();
         return redirect()->route('login');
+    }
+    public function dokter()
+    {
+        $data = Poli::with('dokters')->get();
+        return $data;
     }
 }
